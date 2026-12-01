@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Bot Setup Guide for Beginners</title>
+<meta name="description" content="Set up a free job application bot for Naukri, Internshala and Indeed India in your browser. Ten steps, no coding.">
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#0e1013;--panel:#15191e;--line:#262c34;--text:#ecebe6;--muted:#9aa2ac;--accent:#f4b740;--warn:#ffb4a8}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6}
+  main{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+  .brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  h1{font-size:32px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+  h2{font-size:22px;line-height:1.25;margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+  p{margin:0 0 14px}
+  .lead{color:#d6d5cf;font-size:18px}
+  .meta{color:var(--muted);font-size:14px;margin-bottom:20px}
+  a{color:var(--accent);overflow-wrap:anywhere}
+  ol,ul{padding-left:22px;margin:0 0 14px}
+  li{margin:0 0 10px}
+  li ul{margin-top:8px}
+  li li{margin-bottom:6px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+  .box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:16px 18px;margin:0 0 16px}
+  .box p:last-child,.box ol:last-child{margin-bottom:0}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps>li{counter-increment:s;position:relative;padding:0 0 0 46px;margin-bottom:22px}
+  .steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#1a1405;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .tablewrap{overflow-x:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{background:var(--panel);font-size:13px;letter-spacing:.04em;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  .small{color:var(--muted);font-size:15px}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">heymahesh · guide</p>
+  <h1>Job Bot Setup Guide for Beginners</h1>
+  <p class="meta">Updated 1 December 2026</p>
+  <p class="lead">This guide sets up a free bot that applies to jobs on Naukri, Internshala and Indeed India three times a day. You do everything in a web browser. You install nothing and write no code. It takes about 30 minutes.</p>
+
+  <h2>Read this first</h2>
+  <p>The bot is a free project by another developer: <a href="https://github.com/Nawaz-B-04/job-automation">Nawaz-B-04/job-automation</a>. It logs in to your job accounts, opens each job that matches your keywords, and clicks Apply for you. It has no AI. It does not score jobs or change your resume.</p>
+  <div class="box">
+    <p><strong>Know these four risks before you start.</strong></p>
+    <ol>
+      <li><strong>It only works for jobs in India.</strong> It covers Naukri, Internshala and Indeed India. It does not touch LinkedIn or company websites.</li>
+      <li><strong>Your account can be flagged.</strong> Auto-applying is against these sites' rules. The bot's own author warns about this. Keep the daily number low.</li>
+      <li><strong>You give it your Naukri and Internshala passwords.</strong> They are stored in GitHub's encrypted settings. Use a password you do not use anywhere else.</li>
+      <li><strong>"Applied" is not proof.</strong> The bot writes "Applied" after it clicks. It does not check that the site accepted it. Always confirm on the site itself.</li>
+    </ol>
+  </div>
+  <p class="small">This guide was written from reading the bot's code. It was not test-run, so a step may behave differently for you.</p>
+
+  <h2>What you need before you start</h2>
+  <ul>
+    <li>A laptop or desktop with a web browser. A phone is too small for this.</li>
+    <li>A <strong>Naukri</strong> account with your profile filled in and a resume already uploaded there.</li>
+    <li>An <strong>Internshala</strong> account, if you want internships. You can skip it.</li>
+    <li>The email you use on <strong>Indeed</strong>. No Indeed password is needed.</li>
+    <li>Your resume as a <strong>PDF</strong>. Rename it to something simple with no spaces, like <code>my_resume.pdf</code>.</li>
+    <li>A free <strong>GitHub</strong> account. Step 1 makes one.</li>
+  </ul>
+
+  <h2>Setup, step by step</h2>
+  <p>Do the steps in order. Each one ends when you click the green <strong>Commit changes</strong> or <strong>Add secret</strong> button.</p>
+  <ol class="steps">
+    <li><strong>Make a GitHub account.</strong> Go to <a href="https://github.com">github.com</a> and click <strong>Sign up</strong>. Use your email and pick a password. Confirm the email they send you.</li>
+    <li><strong>Copy the bot into your account as a private copy.</strong>
+      <ul>
+        <li>Open <a href="https://github.com/new/import">github.com/new/import</a>.</li>
+        <li>In the first box paste: <code>https://github.com/Nawaz-B-04/job-automation</code></li>
+        <li>Leave the username and password boxes empty.</li>
+        <li>Repository name: type <code>job-bot</code>.</li>
+        <li>Choose <strong>Private</strong>. This matters: your phone number and resume will be in this copy.</li>
+        <li>Click <strong>Begin import</strong> and wait until it says the import is complete. Open the new repository.</li>
+      </ul>
+    </li>
+    <li><strong>Delete the original author's files.</strong> There are three. For each one: click the file name, click the three dots at the top right, click <strong>Delete file</strong>, then <strong>Commit changes</strong>.
+      <ul>
+        <li><code>resume/Nawazish_Bidiwale_Fullstack.pdf</code></li>
+        <li><code>applied_jobs.db</code></li>
+        <li><code>applied_20260322_1114.csv</code></li>
+      </ul>
+    </li>
+    <li><strong>Upload your resume.</strong> Click the <code>resume</code> folder. Click <strong>Add file</strong>, then <strong>Upload files</strong>. Drag in your <code>my_resume.pdf</code>. Click <strong>Commit changes</strong>.</li>
+    <li><strong>Tell the bot what jobs you want.</strong> Go back to the main page of the repository. Click <code>config.yaml</code>, then the pencil icon to edit. Change only the words inside the quotes. Do not remove the spaces at the start of each line.
+      <ul>
+        <li><code>keywords</code>: the job titles you want, one per line.</li>
+        <li><code>locations</code>: your cities, or "Remote".</li>
+        <li><code>experience</code>: for example "0-1" or "2-4".</li>
+        <li><code>resume_path</code>: change it to <code>"./resume/my_resume.pdf"</code>.</li>
+        <li><code>applicant</code>: your own name, email, phone, expected salary, notice period, years of experience and city.</li>
+        <li><code>cover_note</code>: delete the author's paragraph and write three or four lines about yourself.</li>
+        <li><code>max_per_platform</code>: change 30 to <strong>10</strong>. A lower number is safer for your account.</li>
+        <li>Click <strong>Commit changes</strong>.</li>
+      </ul>
+    </li>
+    <li><strong>Add your logins as secrets.</strong> Click <strong>Settings</strong> at the top of the repository. On the left, click <strong>Secrets and variables</strong>, then <strong>Actions</strong>. Click <strong>New repository secret</strong>. Add the five secrets in the table below, one at a time. Type each name exactly, in capital letters.</li>
+    <li><strong>Turn the bot on.</strong> Click the <strong>Actions</strong> tab. If you see a green button asking you to enable workflows, click it.</li>
+    <li><strong>Run it once by hand.</strong> In the Actions tab, click <strong>Job Application Bot</strong> on the left. Click <strong>Run workflow</strong> on the right, then the green <strong>Run workflow</strong> button.</li>
+    <li><strong>Wait a few minutes.</strong> A yellow circle means it is running. A green tick means it finished. A red cross means something failed; see the last section.</li>
+    <li><strong>Leave it.</strong> From now on it runs by itself at 9:00 AM, 1:00 PM and 7:00 PM India time. Your computer can be off.</li>
+  </ol>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Secret name</th><th>What to put in</th></tr></thead>
+      <tbody>
+        <tr><td><code>NAUKRI_EMAIL</code></td><td>The email you log in to Naukri with</td></tr>
+        <tr><td><code>NAUKRI_PASSWORD</code></td><td>Your Naukri password</td></tr>
+        <tr><td><code>INTERNSHALA_EMAIL</code></td><td>The email you log in to Internshala with</td></tr>
+        <tr><td><code>INTERNSHALA_PASSWORD</code></td><td>Your Internshala password</td></tr>
+        <tr><td><code>INDEED_EMAIL</code></td><td>The email you use on Indeed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Nobody can read a secret after you save it, not even you. To change one, you save it again with the same name.</p>
+
+  <h2>Check it worked, and how to stop it</h2>
+  <p><strong>See what it did.</strong> In the <strong>Actions</strong> tab, click the newest run, then click <strong>apply-jobs</strong>. Open the step called <strong>Run job bot</strong>. Each job is one line: "Applied", "Skip", or "No apply button".</p>
+  <p><strong>Get the list as a file.</strong> On the same run page, scroll to the bottom. Download <strong>applied-jobs-db</strong>. Inside is a file ending in <code>.csv</code> that opens in Excel or Google Sheets.</p>
+  <p><strong>Confirm on the real site.</strong> Log in to Naukri yourself and open your applied jobs. Only what you see there is a real application.</p>
+  <p><strong>To pause the bot:</strong> Actions tab, click <strong>Job Application Bot</strong>, click the three dots at the top right, then <strong>Disable workflow</strong>. Enable it the same way.</p>
+  <p><strong>To stop for good:</strong> go to Settings, Secrets and variables, Actions, and delete the five secrets. Then change your Naukri and Internshala passwords.</p>
+
+  <h2>Common problems</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>What you see</th><th>What it usually means</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Red cross on the run</td><td>A secret name is misspelled, or <code>config.yaml</code> lost its spacing</td><td>Open the run, read the red step. Check the five secret names. Re-check step 5</td></tr>
+        <tr><td>Many "No apply button" lines</td><td>Those jobs must be applied to on the company's own site</td><td>Nothing. The bot skips them. This is normal</td></tr>
+        <tr><td>Naukri login fails every time</td><td>Naukri may ask for a one-time code when a new computer logs in. The bot cannot type it</td><td>The cloud method may not work for your account. Stop the bot</td></tr>
+        <tr><td>The same job shows as applied twice</td><td>The cloud version does not remember its list between runs</td><td>Lower <code>max_per_platform</code>, and check your applied jobs on the site</td></tr>
+        <tr><td>Zero jobs found</td><td>Keywords or cities are too narrow</td><td>Add more keywords in <code>config.yaml</code></td></tr>
+        <tr><td>It stopped running after two months</td><td>GitHub pauses scheduled jobs in repositories nobody has touched for 60 days</td><td>Open the Actions tab and enable the workflow again</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>GitHub gives a free account 2,000 minutes a month for private repositories. Three short runs a day fit inside that.</p>
+  <p>A better habit than applying to everything: keep <code>max_per_platform</code> low, and message the recruiter yourself for the jobs you really want.</p>
+
+  <footer>Shared by <a href="https://www.instagram.com/heymahesh.ai/">@heymahesh.ai</a>. The bot is not my tool, and this is not a job guarantee.</footer>
+</main>
+</body>
+</html>
